@@ -22,7 +22,6 @@ assumptions:
   - "The installation uses stopping systems already on the machine. The report will describe the arrangement found on the sample machine, including where it differs from the brake-circuit arrangement in the loader report"
   - "Findings are for the sample machine and for the same method on machines with a similar arrangement, subject to fitment and verification after installation"
   - "Where the machine is outside Perth, travel and accommodation are charged at cost"
-hide_bom: true
 ---
 
 # Project Overview

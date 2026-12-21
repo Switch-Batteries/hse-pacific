@@ -15,7 +15,8 @@ front-matter, authored at [`docs/sow.md`](docs/sow.md).
 - **Body** holds `# Project Overview`, `# In Scope`, and `# Out of Scope`.
   Group labels are **bold paragraphs**, not headings.
 - The client cover logo is resolved from `switch-document-gen/assets/customers/`.
-  Until a logo is added, the cover shows the placeholder.
+  Until a logo is added there (through a PR to switch-document-gen), the cover
+  shows the placeholder.
 
 Legal boilerplate (parties, MSA, fees, execution, rate card) is supplied by
 the generator template. Do not copy it into the markdown.
@@ -25,9 +26,16 @@ workbook or schedule page.
 
 ## Generate PDF / Word
 
-Requires a checkout of `switch-document-gen` as a **sibling** of this
-repository (`../switch-document-gen`), with its dependencies installed
-(`pandoc`, WeasyPrint, `pip install -r requirements.txt`).
+The generator is the `switch-document-gen` submodule, pinned to a commit on its
+`main`. The scripts check it out if it's missing; to do it yourself, clone with
+`--recurse-submodules` or run `git submodule update --init`. Its dependencies
+must be installed (`pandoc`, WeasyPrint,
+`pip install -r switch-document-gen/requirements.txt`).
+
+To move to the latest generator, run `git submodule update --remote switch-document-gen`,
+rebuild, check the output, and commit the new submodule commit. If the generator
+can't do something a document needs, add it to switch-document-gen rather than
+working around it here (see `.claude/skills/document-gen`).
 
 ```powershell
 .\generate.ps1              # PDF + DOCX into build/
@@ -43,10 +51,10 @@ repository (`../switch-document-gen`), with its dependencies installed
 Or call the CLI directly:
 
 ```bash
-python -m switchdoc.cli ../hse-pacific/docs/sow.md --format both -o ../hse-pacific/build/sow.pdf
+cd switch-document-gen
+python -m switchdoc.cli ../docs/sow.md --format both -o ../build/sow.pdf
 ```
 
-(from the `switch-document-gen` working directory).
 
 PDF is the print/sign-off format. DOCX is for client redlines and comments.
 Generated files belong in `build/` and are not committed.

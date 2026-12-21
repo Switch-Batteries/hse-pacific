@@ -1,5 +1,5 @@
 # Generate Switch-branded PDF and Word from docs/sow.md
-# using the sibling switch-document-gen repository.
+# using the switch-document-gen submodule.
 param(
     [string]$InputFile = "docs/sow.md",
     [ValidateSet("pdf", "docx", "both")]
@@ -9,14 +9,15 @@ param(
 $ErrorActionPreference = "Stop"
 
 $RepoRoot = $PSScriptRoot
-$DocGen = Join-Path (Split-Path $RepoRoot -Parent) "switch-document-gen"
+$DocGen = Join-Path $RepoRoot "switch-document-gen"
 $InputPath = Join-Path $RepoRoot $InputFile
 $OutDir = Join-Path $RepoRoot "build"
 $Stem = [System.IO.Path]::GetFileNameWithoutExtension($InputPath)
 $OutPath = Join-Path $OutDir "$Stem.pdf"
 
-if (-not (Test-Path $DocGen)) {
-    throw "switch-document-gen not found at $DocGen. Clone it as a sibling of this repository."
+if (-not (Test-Path (Join-Path $DocGen "switchdoc/cli.py"))) {
+    git -C $RepoRoot submodule update --init switch-document-gen
+    if ($LASTEXITCODE -ne 0) { throw "Could not check out the switch-document-gen submodule." }
 }
 if (-not (Test-Path $InputPath)) {
     throw "Input not found: $InputPath"
