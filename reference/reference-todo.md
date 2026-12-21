@@ -99,4 +99,4 @@ These block the inspection and the report. They do not block issue while the ass
 2. Set the fee basis, the hours and rate, and the Master Services Agreement path.
 3. Ask HSE Pacific for the drawing pack, the machine, the signatory, and a logo if the cover should carry one.
 4. Update [`docs/sow.md`](../docs/sow.md) so the deliverable wording and the front-matter match those decisions.
-5. Generate from `switch-document-gen` into `build/` and send.
+5. Generate into `build/` with `./generate.sh` (or `.\generate.ps1`) and send.

@@ -1,0 +1,4 @@
+[submodule "switch-document-gen"]
+	path = switch-document-gen
+	url = https://github.com/Switch-Batteries/switch-document-gen.git
+	branch = main
